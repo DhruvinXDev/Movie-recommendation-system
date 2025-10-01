@@ -123,7 +123,7 @@ def main():
 
                 st.text('\n')
                 st.write("Overview")
-                st.write(info[3], wrapText=False)
+                st.write(info[3])
                 st.text('\n')
                 col1, col2, col3 = st.columns(3)
                 with col1:
@@ -171,36 +171,66 @@ def main():
 
         col1, col2, col3, col4, col5 = st.columns(5)
         with col1:
-            st.image(urls[0])
+            if urls:
+                st.image(urls[0])
+            else:
+                st.write('No image available')
             # Toggle button to show information of cast.
-            stoggle(
-                "Show More",
-                bio[0],
-            )
+            if bio:
+                stoggle(
+                    "Show More",
+                    bio[0],
+                )
+            else:
+                st.write("No bio available for this movie.")
         with col2:
-            st.image(urls[1])
-            stoggle(
-                "Show More",
-                bio[1],
-            )
+            if len(urls) > 1:
+                st.image(urls[1])
+            else:
+                st.write('No image available')
+            if len(bio) > 1:
+                stoggle(
+                    "Show More",
+                    bio[1],
+                )
+            else:
+                st.write("No bio available for this movie.")
         with col3:
-            st.image(urls[2])
-            stoggle(
-                "Show More",
-                bio[2],
-            )
+            if len(urls) > 2:
+                st.image(urls[2])
+            else:
+                st.write('No image available')
+            if len(bio) > 2:
+                stoggle(
+                    "Show More",
+                    bio[2],
+                )
+            else:
+                st.write("No bio available for this movie.")
         with col4:
-            st.image(urls[3])
-            stoggle(
-                "Show More",
-                bio[3],
-            )
+            if len(urls) > 3:
+                st.image(urls[3])
+            else:
+                st.write('No image available')
+            if len(bio) > 3:
+                stoggle(
+                    "Show More",
+                    bio[3],
+                )
+            else:
+                st.write("No bio available for this movie.")
         with col5:
-            st.image(urls[4])
-            stoggle(
-                "Show More",
-                bio[4],
-            )
+            if len(urls) > 4:
+                st.image(urls[4])
+            else:
+                st.write('No image available')
+            if len(bio) > 4:
+                stoggle(
+                    "Show More",
+                    bio[4],
+                )
+            else:
+                st.write("No bio available for this movie.")
 
     def paging_movies():
         # To create pages functionality using session state.
