@@ -38,30 +38,75 @@ For a live demonstration of our Movie Recommender System, watch the following vi
 Explore the Movie Recommender System yourself! Our app is deployed on Streamlit. Click the link below to get started:
 [**Movie Recommender System App**](https://movie-recommender-syst.streamlit.app/)
 
-## Installation Guide
+## GitHub Repository
+[https://github.com/DhruvinXDev/Movie-recommendation-system.git](https://github.com/DhruvinXDev/Movie-recommendation-system.git)
+
+## Installation Guide (Windows)
 
 Follow these steps to set up and run the application:
 
-1. **Clone the Repository:** 
-    ```bash
-    git clone https://github.com/AnupamMittal-21/Movie-Recommender-System.git
+1. **Clone the Repository:**
+    ```cmd
+    git clone https://github.com/DhruvinXDev/Movie-recommendation-system.git
+    cd Movie-recommendation-system
+    ```
+2. **Install Python (Recommended: 3.10 or 3.11):**
+   Download from [python.org](https://www.python.org/downloads/) and add Python to PATH.
+3. **Create and activate a virtual environment:**
+    ```cmd
+    python -m venv venv
+    venv\Scripts\activate
+    ```
+4. **Upgrade pip, setuptools, and wheel:**
+    ```cmd
+    python -m pip install --upgrade pip setuptools wheel
+    ```
+5. **Install dependencies:**
+    ```cmd
+    pip install -r requirements.txt
+    ```
+6. **Install NLTK and download stopwords:**
+    ```cmd
+    pip install nltk
+    python -c "import nltk; nltk.download('stopwords')"
+    ```
+7. **Run the application:**
+    ```cmd
+    streamlit run main.py
     ```
 
-2. **Create a Virtual Environment:** 
-   Make sure you have a virtual environment set up for your project.
+---
 
-3. **Install Dependencies:**
-   Install the required dependencies using the `requirements.txt` file:
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Troubleshooting
 
-4. **Run the Application:**
-   To start the app, execute the following command in your terminal:
-   ```bash
-   streamlit run main.py
-   ```
+### Common Issues & Solutions
 
-**Note**: When running the application for the first time, it may take some time as it creates necessary files and initializes the environment.
+**1. pip install errors**
+- Use Python 3.10 or 3.11 (not 3.13).
+- Upgrade pip: `python -m pip install --upgrade pip`
+- Install problematic packages individually: `pip install <package-name>`
+- For C++ build errors, install [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
+
+**2. NLTK stopwords download error**
+- Ensure NLTK is installed: `pip install nltk`
+- Run as Administrator if you get permission errors.
+- Set a custom download directory:
+  ```cmd
+  python -c "import nltk; nltk.download('stopwords', download_dir=r'C:\nltk_data')"
+  ```
+
+**3. Streamlit not found**
+- Install with: `pip install streamlit`
+
+**4. Python not recognized**
+- Add Python to your system PATH.
+
+**5. Data files missing**
+- Ensure all CSV and PKL files are present in the `Files/` directory.
+
+---
+
+## Additional Help
+If you encounter any other issues, please open an issue on the [GitHub repository](https://github.com/DhruvinXDev/Movie-recommendation-system.git/issues).
 
 Discover the joy of finding your next favorite movie with our Movie Recommender System!
